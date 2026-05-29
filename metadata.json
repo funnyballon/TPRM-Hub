@@ -1,0 +1,6 @@
+{
+  "name": "TPRM Dashboard",
+  "description": "A comprehensive Third-Party Risk Management Dashboard with risk heatmaps, vendor profiles, assessment workflows, and Google Sheets integration support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
