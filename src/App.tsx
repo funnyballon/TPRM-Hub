@@ -36,6 +36,10 @@ export default function App() {
     incidents,
     actionPlans,
     auditLogs,
+    gasUrl,
+    setGasUrl,
+    isSyncing,
+    syncError,
     addVendor,
     updateVendor,
     deleteVendor,
@@ -109,7 +113,14 @@ export default function App() {
           />
         );
       case 'guide':
-        return <IntegrationGuide />;
+        return (
+          <IntegrationGuide 
+            gasUrl={gasUrl} 
+            setGasUrl={setGasUrl} 
+            isSyncing={isSyncing} 
+            syncError={syncError}
+          />
+        );
       default:
         return <div className="text-center py-10">Tab tidak ditemukan.</div>;
     }
@@ -261,6 +272,26 @@ export default function App() {
           </h2>
           
           <div className="flex items-center gap-4 text-xs">
+            {/* Live Sync Status indicator */}
+            <div className="flex items-center gap-2">
+              {isSyncing ? (
+                <div className="flex items-center gap-1 bg-amber-55/70 text-amber-800 px-2.5 py-0.8 rounded-full border border-amber-200 text-[10px] font-bold">
+                  <RefreshCw className="h-3 w-3 animate-spin text-amber-600" />
+                  <span>Syncing...</span>
+                </div>
+              ) : gasUrl ? (
+                <div className="flex items-center gap-1 bg-emerald-50 text-emerald-750 px-2.5 py-0.8 rounded-full border border-emerald-200 text-[10px] font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>Live Sheet</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-1 bg-slate-105/85 text-slate-550 px-2.5 py-0.8 rounded-full border border-slate-200 text-[10px] font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                  <span>Offline Simulasi</span>
+                </div>
+              )}
+            </div>
+
             {/* Live Count badge for high tier indicator */}
             <div className="hidden lg:flex items-center gap-3">
               <div className="flex items-center gap-1.5 text-slate-500 font-medium">
